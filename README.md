@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo_industria_4_0.png" width="130" alt="Industria 4.0"></p>
 
-# Mantenimiento predictivo · Industria 4.0
+# Mantenimiento Predictivo · Industria 4.0
 
 ### De una línea CSP simulada a un experimento auditable de motor y rodamientos
 
