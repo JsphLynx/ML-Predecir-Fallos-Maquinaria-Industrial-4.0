@@ -1,5 +1,11 @@
 # Descargas
 
+## CSV completos para Python · v4.0 auditada
+
+[Descargar el dataset en un ZIP](https://github.com/JsphLynx/ML-Predecir-Fallos-Maquinaria-Industrial-4.0/releases/download/portfolio-v4.0-revision-a-csv/ACB_v4_0_Revision_A_CSV.zip) · [Inventario por tabla](v4.0/csv/inventario.csv) · [Guía de lectura con pandas](v4.0/csv/README.md) · [Sumas SHA-256](https://github.com/JsphLynx/ML-Predecir-Fallos-Maquinaria-Industrial-4.0/releases/download/portfolio-v4.0-revision-a-csv/SHA256SUMS.txt).
+
+Incluye los 16 mundos, las 94 tablas completas convertidas y los 22 CSV auxiliares. Los paquetes fuente auditados se encuentran en el apartado siguiente.
+
 ## Dataset v4.0 · Revisión A
 
 [Descargar las dos partes compatibles, el informe y las evidencias](v4.0/revision-a/). El manifiesto del dataset corregido cubre 184 archivos.

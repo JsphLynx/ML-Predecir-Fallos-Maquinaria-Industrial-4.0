@@ -2,6 +2,12 @@
 
 # Mantenimiento Predictivo · Industria 4.0
 
+## Descargar el dataset completo en CSV · v4.0 auditada
+
+**[Descargar el ZIP completo de la revisión A](https://github.com/JsphLynx/ML-Predecir-Fallos-Maquinaria-Industrial-4.0/releases/download/portfolio-v4.0-revision-a-csv/ACB_v4_0_Revision_A_CSV.zip)** · [Ver el inventario de archivos](docs/v4.0/csv/inventario.csv) · [Abrir la guía de Python y Spyder](docs/v4.0/csv/README.md)
+
+Los **16 mundos simulados (R01–R16)** reúnen **1.681.920 lecturas de telemetría** y **560.640 decisiones**. La descarga ocupa 794 MB (2,34 GB al extraerla). El ZIP contiene las 94 tablas completas exportadas desde Parquet y los 22 CSV auxiliares originales. Extrae la carpeta y abre su README para explorar R01 con pandas.
+
 ### De una línea CSP simulada a un experimento auditable de motor y rodamientos
 
 **Python · pandas · Parquet · PostgreSQL · Series temporales · Calidad de datos**
