@@ -1,0 +1,53 @@
+name: Distribuir CSV de la revisión A
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar-csv-v40.yml', 'scripts/exportar_csv_revision_a.py']
+permissions:
+  contents: write
+concurrency:
+  group: distribuir-csv-v40-revision-a
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar fuentes, convertir los CSV y publicar la descarga
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=portfolio-v4.0-revision-a-csv
+          parte1=ACB_v4_0_Auditada_Parte_1.zip
+          parte2=ACB_Motor_Rodamientos_Sintetico_v4_0_Parte_2.zip
+          entrada="$RUNNER_TEMP/entrada"
+          salida="$RUNNER_TEMP/csv"
+          mkdir -p "$entrada" "$salida"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'La edición CSV ya existe.'
+            exit 0
+          fi
+          gh release download portfolio-v4.0-revision-a --pattern "$parte1" --dir "$entrada"
+          gh release download portfolio-v4.0 --pattern "$parte2" --dir "$entrada"
+          awk -v p1="$parte1" -v p2="$parte2" '$2 == p1 || $2 == p2' docs/v4.0/revision-a/SHA256SUMS.txt > "$entrada/fuentes.sha256"
+          (cd "$entrada" && test "$(wc -l < fuentes.sha256)" -eq 2 && sha256sum -c fuentes.sha256)
+          unzip -q "$entrada/$parte1" 'ACB_Motor_Rodamientos_Sintetico_v4_0/*' -d "$entrada"
+          unzip -nq "$entrada/$parte2" 'ACB_Motor_Rodamientos_Sintetico_v4_0/*' -d "$entrada"
+          python -m pip install 'pyarrow==23.0.1'
+          python scripts/exportar_csv_revision_a.py "$entrada/ACB_Motor_Rodamientos_Sintetico_v4_0" "$salida"
+          (cd "$salida" && sha256sum ACB_v4_0_Revision_A_CSV.zip inventario.csv > SHA256SUMS.txt)
+          gh release create "$tag" --target "$GITHUB_SHA" --latest \
+            --title 'Dataset en CSV · v4.0 auditada · Revisión A' \
+            --notes 'Descarga ACB_v4_0_Revision_A_CSV.zip y extrae su carpeta para estudiar los 16 mundos con Python. El paquete incluye las 94 tablas exportadas, 22 CSV auxiliares originales, diccionario, inventario y ejemplos de pandas en el README. Fuente: [v4.0 auditada · Revisión A](../tag/portfolio-v4.0-revision-a).' \
+            "$salida/ACB_v4_0_Revision_A_CSV.zip" "$salida/inventario.csv" "$salida/SHA256SUMS.txt"
